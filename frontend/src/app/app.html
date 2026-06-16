@@ -1,0 +1,74 @@
+<div *ngIf="isLoggedIn(); else loggedOutLayout" class="app-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon">▲</div>
+      <h1 class="logo-text">AURA<span>Telecom</span></h1>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+        <span class="icon">📊</span> Dashboard
+      </a>
+      <a routerLink="/plans" routerLinkActive="active" class="nav-item">
+        <span class="icon">🎟️</span> Plans
+      </a>
+      <a routerLink="/data-usage" routerLinkActive="active" class="nav-item">
+        <span class="icon">📶</span> Data Usage
+      </a>
+      <a routerLink="/billing" routerLinkActive="active" class="nav-item">
+        <span class="icon">🧾</span> Billing
+      </a>
+      <a routerLink="/payments" routerLinkActive="active" class="nav-item">
+        <span class="icon">💳</span> Payments
+      </a>
+      <a routerLink="/transactions" routerLinkActive="active" class="nav-item">
+        <span class="icon">💸</span> Transactions
+      </a>
+      <a routerLink="/profile" routerLinkActive="active" class="nav-item">
+        <span class="icon">👤</span> Profile
+      </a>
+      <a routerLink="/notifications" routerLinkActive="active" class="nav-item">
+        <span class="icon">🔔</span> Notifications
+      </a>
+      <a routerLink="/support" routerLinkActive="active" class="nav-item">
+        <span class="icon">💬</span> Support / FAQ
+      </a>
+      <a routerLink="/settings" routerLinkActive="active" class="nav-item">
+        <span class="icon">⚙️</span> Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button (click)="logout()" class="logout-btn">
+        <span class="icon">🚪</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="main-wrapper">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <span class="greeting">Welcome back, <strong>{{ getUserName() }}</strong></span>
+      </div>
+      <div class="header-right">
+        <div class="header-status">
+          <span class="status-dot"></span> Network: Active
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Body -->
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+
+<ng-template #loggedOutLayout>
+  <div class="auth-wrapper">
+    <router-outlet></router-outlet>
+  </div>
+</ng-template>
